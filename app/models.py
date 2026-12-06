@@ -1,4 +1,4 @@
-"""Pydantic shapes shared by every part: TripRequest, Flight. (Step 1)
+"""Pydantic shapes shared by every part: TripRequest, Flight, TripOption. (Steps 1, 3)
 
 These models are the *contract* between the pieces of the app:
 - the LLM extractor must produce a valid TripRequest
@@ -9,7 +9,7 @@ If any part breaks the contract, Pydantic raises a clear error at the boundary.
 from datetime import date, datetime
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field, StringConstraints, model_validator
+from pydantic import BaseModel, Field, StringConstraints, computed_field, model_validator
 
 # A 3-letter airport code like "DEL" or "DXB".
 # " del " is cleaned up to "DEL"; "Delhi" is rejected.
@@ -76,3 +76,19 @@ class Flight(BaseModel):
     stops: int = Field(ge=0)
     price_inr: int = Field(gt=0)
     source: Literal["online_agent", "offline_agent"]  # where the quote came from
+
+
+class TripOption(BaseModel):
+    """One answer to a TripRequest: an outbound flight, plus a return flight for round trips."""
+
+    outbound: Flight
+    inbound: Flight | None = None
+    travellers: int = Field(ge=1)
+    within_budget: bool = True  # False when nothing fit and this is the closest option
+
+    @computed_field
+    @property
+    def total_price_inr(self) -> int:
+        """Price for everyone, both directions."""
+        per_person = self.outbound.price_inr + (self.inbound.price_inr if self.inbound else 0)
+        return per_person * self.travellers
