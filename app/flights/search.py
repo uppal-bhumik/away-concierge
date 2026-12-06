@@ -76,6 +76,11 @@ def flights_on(origin: str, destination: str, day: date) -> list[Flight]:
     ]
 
 
+def served_routes() -> list[tuple[str, str]]:
+    """Every (origin, destination) pair in the schedule, e.g. ('DEL', 'DXB')."""
+    return sorted({(s.origin, s.destination) for s in load_schedule()})
+
+
 def search_flights(trip: TripRequest, limit: int = 3) -> list[TripOption]:
     """Best options for a complete trip, best first.
 

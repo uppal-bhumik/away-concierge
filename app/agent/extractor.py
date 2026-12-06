@@ -8,7 +8,7 @@ Flow:  message + what we know  ->  LLM  ->  JSON text  ->  TripRequest (validate
 from datetime import date
 from functools import lru_cache
 
-from openai import OpenAI
+from openai import APIError, OpenAI
 from pydantic import ValidationError
 
 from app.agent.prompts import EXTRACTION_SYSTEM_PROMPT, RETRY_PROMPT
@@ -77,12 +77,16 @@ def merge_trips(known: TripRequest, update: TripRequest) -> TripRequest:
 
 
 def _ask_llm(messages: list[dict]) -> str:
-    response = get_client().chat.completions.create(
-        model=get_settings().openai_model,
-        messages=messages,
-        response_format={"type": "json_object"},  # ask for JSON, not prose
-        temperature=0,  # same message -> same answer, as far as possible
-    )
+    try:
+        response = get_client().chat.completions.create(
+            model=get_settings().openai_model,
+            messages=messages,
+            response_format={"type": "json_object"},  # ask for JSON, not prose
+            temperature=0,  # same message -> same answer, as far as possible
+        )
+    except APIError as e:
+        # Network down, rate limit, quota... Callers only need to know it failed.
+        raise ExtractionError(f"LLM request failed: {e}") from e
     return response.choices[0].message.content or ""
 
 
