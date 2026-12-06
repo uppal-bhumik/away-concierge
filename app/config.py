@@ -22,6 +22,13 @@ class Settings(BaseSettings):
     openai_base_url: str | None = None  # None means OpenAI itself
     openai_model: str = "gemini-3.5-flash-lite"
 
+    # WhatsApp Cloud API (Step 5). Optional, so cli.py works without them.
+    whatsapp_token: str | None = None  # access token from Meta's API Setup page
+    whatsapp_phone_number_id: str | None = None  # the test number's ID (not the number)
+    whatsapp_verify_token: str | None = None  # any secret string you choose
+    whatsapp_app_secret: str | None = None  # App settings -> Basic; used to check signatures
+    whatsapp_api_version: str = "v23.0"
+
 
 @lru_cache  # read .env once, then reuse the same object
 def get_settings() -> Settings:
