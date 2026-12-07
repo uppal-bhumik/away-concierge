@@ -152,4 +152,6 @@ Next steps I'd build:
 
 ---
 
-Built by **Bhumik Uppal**, Applied AI Engineer (Python, FastAPI, LLM pipelines).
+Built by **Bhumik Uppal**, Founder's Office SDE at a small startup in Delhi.
+
+**🌐 Portfolio: [bhumik.tech](https://bhumik.tech)**
