@@ -29,6 +29,11 @@ class Settings(BaseSettings):
     whatsapp_app_secret: str | None = None  # App settings -> Basic; used to check signatures
     whatsapp_api_version: str = "v23.0"
 
+    # Twilio WhatsApp Sandbox (backup channel). Both optional: if both are set,
+    # incoming requests must carry a valid X-Twilio-Signature.
+    twilio_auth_token: str | None = None  # Twilio Console -> Account Info
+    twilio_webhook_url: str | None = None  # the exact public URL given to Twilio
+
 
 @lru_cache  # read .env once, then reuse the same object
 def get_settings() -> Settings:
