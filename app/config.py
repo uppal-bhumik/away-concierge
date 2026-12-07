@@ -29,10 +29,18 @@ class Settings(BaseSettings):
     whatsapp_app_secret: str | None = None  # App settings -> Basic; used to check signatures
     whatsapp_api_version: str = "v23.0"
 
-    # Twilio WhatsApp Sandbox (backup channel). Both optional: if both are set,
-    # incoming requests must carry a valid X-Twilio-Signature.
-    twilio_auth_token: str | None = None  # Twilio Console -> Account Info
+    # Twilio WhatsApp (backup channel). All optional.
+    # SID + auth token: send replies through Twilio's API (needed for the new trial
+    #   "Try out WhatsApp" panel, which ignores TwiML replies).
+    # Auth token + webhook URL: incoming requests must carry a valid X-Twilio-Signature.
+    twilio_account_sid: str | None = None  # Twilio Console Home -> Account SID (starts "AC")
+    twilio_auth_token: str | None = None  # Twilio Console Home -> Auth Token
     twilio_webhook_url: str | None = None  # the exact public URL given to Twilio
+
+    # Vonage Messages API Sandbox (free WhatsApp sandbox, 100 messages/month)
+    vonage_api_key: str | None = None  # Dashboard -> API Settings (like a username)
+    vonage_api_secret: str | None = None  # Dashboard -> API Settings (like a password)
+    vonage_messages_url: str = "https://messages-sandbox.nexmo.com/v1/messages"
 
 
 @lru_cache  # read .env once, then reuse the same object
