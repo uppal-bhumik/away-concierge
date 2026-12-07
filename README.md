@@ -152,6 +152,6 @@ Next steps I'd build:
 
 ---
 
-Built by **Bhumik Uppal**, Founder's Office SDE at a small startup in Delhi.
+Built by **Bhumik Uppal**
 
 **🌐 Portfolio: [bhumik.tech](https://bhumik.tech)**
