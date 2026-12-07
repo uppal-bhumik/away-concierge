@@ -2,3 +2,10 @@
 .env
 __pycache__/
 *.pyc
+
+# Personal pitch notes (not for the public repo)
+docs/loom-script.md
+docs/pitch-email.md
+
+# Local notes for Claude Code (kept on this machine, not in the public repo)
+CLAUDE.md
